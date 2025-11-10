@@ -426,25 +426,30 @@ async def get_activity_settings(activity_name: str) -> JSONResponse:
 
         has_openai = os.getenv("OPENAI_API_KEY") is not None
         has_google = os.getenv("GOOGLE_API_KEY") is not None
+        has_elevenlabs = os.getenv("ELEVENLABS_API_KEY") is not None
 
         options_props: Dict[str, Any] = (
             config.get("properties", {}).get("options", {}).get("properties", {})
         )
 
+        service_availability = {
+            "openai": has_openai,
+            "openai_gpt-realtime": has_openai,
+            "gemini": has_google,
+            "elevenlabs": has_elevenlabs,
+        }
+
         for key, model_list in {
             "llm_type": ["openai", "openai_gpt-realtime", "gemini"],
             "stt_type": ["openai"],
-            "tts_type": ["openai"],
+            "tts_type": ["openai", "elevenlabs"],
         }.items():
             if key in options_props and "enum" in options_props[key]:
                 allowed = options_props[key]["enum"]
                 filtered = [
                     m
                     for m in allowed
-                    if not (
-                        (not has_openai and m in ["openai", "openai_gpt-realtime"])
-                        or (not has_google and m == "gemini")
-                    )
+                    if service_availability.get(m, True)
                 ]
                 options_props[key]["enum"] = filtered
 

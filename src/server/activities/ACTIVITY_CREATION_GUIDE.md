@@ -260,8 +260,8 @@ The `session_config.json` file is the cornerstone of every activity. It defines 
 },
 "tts_type": {
   "type": "string",
-  "enum": ["openai", "kokoro"],  // Add other TTS providers as needed
-  "default": "openai",
+  "enum": ["elevenlabs", "openai"],  // Auto-filtered based on API keys
+  "default": "elevenlabs",
   "description": "Text-to-speech service selection"
 }
 ```

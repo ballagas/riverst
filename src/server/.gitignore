@@ -30,3 +30,6 @@ src/server/authorization/authorized_users.json
 src/server/authorization/logs/
 logs/*
 turn_credentials.json
+
+# venv
+venv/

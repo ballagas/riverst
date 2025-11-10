@@ -22,7 +22,6 @@ from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
 from ..components.llm_tools.animation_handler import AnimationHandler
 from ..components.llm_tools.end_conversation_handler import EndConversationHandler
 from ..processors.speech.lipsync_processor import LipsyncProcessor
-from ..transport.custom_services.kokoro_service import KokoroTTSService
 from ..utils.device_utils import get_best_device
 from ..transport.custom_services.ollama_service import CustomOLLamaLLMService
 from ..components.memory import MemoryHandler
@@ -34,7 +33,7 @@ LLMType = Literal[
     "ollama/qwen3:4b-instruct-2507-q4_K_M",
 ]
 STTType = Literal["openai", "whisper"]
-TTSType = Literal["openai", "kokoro"]
+TTSType = Literal["openai", "elevenlabs", "kokoro"]
 
 ALLOWED_LLM = {
     "classic": {"openai", "ollama/qwen3:4b-instruct-2507-q4_K_M"},
@@ -381,6 +380,8 @@ class BotComponentFactory:
                 model="eleven_flash_v2_5",
             )
         elif self.tts_type == "kokoro":
+            from ..transport.custom_services.kokoro_service import KokoroTTSService
+
             device = get_best_device()
             return KokoroTTSService(
                 voice=self._get_voice_id_for_kokoro(), device=device

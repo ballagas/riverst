@@ -48,9 +48,8 @@
         },
         "tts_type": {
           "type": "string",
-          "enum": ["openai"],
-          "default": "openai",
-          "const": "openai",
+          "enum": ["elevenlabs", "openai"],
+          "default": "elevenlabs",
           "description": "The TTS service to use."
         },
         "embodiment": {
